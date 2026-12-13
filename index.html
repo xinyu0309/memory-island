@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#dff3e9">
+  <meta name="description" content="記憶小島：失智症衛教、認知評估與生活復能互動平台">
+  <title>記憶小島｜失智評估與復能</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="記憶小島首頁"><span class="brand-mark">🌿</span><span><b>記憶小島</b><small>失智評估與復能</small></span></a>
+    <nav class="topnav">
+      <button class="nav-link active" data-view="island">小島首頁</button>
+      <button class="nav-link" data-view="assessment">認知評估</button>
+      <button class="nav-link" data-view="rehab">復能活動</button>
+      <button class="nav-link" data-view="assistant">AI 衛教</button>
+    </nav>
+    <button class="menu-toggle" id="menuToggle" aria-label="開啟選單">☰</button>
+  </header>
+
+  <main>
+    <section class="view active" id="view-island">
+      <div class="welcome-row">
+        <div><span class="eyebrow">WELCOME TO MEMORY ISLAND</span><h1>一起探索，讓記憶更有力量。</h1>
+          <p>從認識失智、初步評估到日常復能，陪伴長者與照顧者找到適合自己的步調。</p></div>
+        <div class="welcome-actions"><button class="btn btn-primary" data-go="assessment">開始認知評估 <span>→</span></button><button class="btn btn-light" data-go="assistant">詢問 AI 衛教助手</button></div>
+      </div>
+      <div class="island-toolbar"><div><b>🗺️ 記憶小島地圖</b><span>點擊島上的站點，開始探索</span></div><div class="toolbar-actions"><button class="small-btn" id="mapToggle">⌖ 地圖導覽</button><button class="small-btn" id="focusToggle">◎ 聚焦模式</button><button class="small-btn" id="driveToggle">🚙 探索模式</button></div></div>
+      <div class="island-wrap" id="islandWrap">
+        <div class="island-scene" id="islandScene" aria-label="記憶小島互動地圖">
+          <div class="sun"></div><div class="cloud cloud-a"></div><div class="cloud cloud-b"></div>
+          <div class="sea"></div>
+          <div class="island-ground"></div>
+          <div class="river"></div>
+          <div class="path path-one"></div><div class="path path-two"></div><div class="path path-three"></div>
+          <div class="tree tree1">🌳</div><div class="tree tree2">🌴</div><div class="tree tree3">🌲</div><div class="tree tree4">🌳</div><div class="tree tree5">🌴</div><div class="tree tree6">🌲</div>
+          <div class="house clinic"><span>🏥</span><b>健康小屋</b></div>
+          <div class="house home"><span>🏡</span><b>安心家園</b></div>
+          <div class="house garden"><span>🌼</span><b>活力花園</b></div>
+          <div class="station s1" data-station="about"><span class="station-icon">📖</span><b>認識失智</b><small>01</small></div>
+          <div class="station s2" data-station="assessment"><span class="station-icon">🧠</span><b>認知評估</b><small>02</small></div>
+          <div class="station s3" data-station="rehab"><span class="station-icon">🌱</span><b>復能活動</b><small>03</small></div>
+          <div class="station s4" data-station="care"><span class="station-icon">🤝</span><b>照顧支持</b><small>04</small></div>
+          <div class="station s5" data-station="assistant"><span class="station-icon">✨</span><b>AI 衛教站</b><small>05</small></div>
+          <div class="island-sign">MEMORY<br>ISLAND</div>
+          <div class="map-hint" id="mapHint">點擊任一站牌進入內容 · 使用鍵盤 ← → 切換站點</div>
+          <div class="map-overlay hidden" id="mapOverlay"><b>站點導覽</b><button data-station="about">01 認識失智</button><button data-station="assessment">02 認知評估</button><button data-station="rehab">03 復能活動</button><button data-station="care">04 照顧支持</button><button data-station="assistant">05 AI 衛教站</button></div>
+          <div class="drive-hud hidden" id="driveHud">探索模式：使用方向鍵或 WASD 移動 · Enter 進入最近站點 <span id="playerPos">🚶</span></div>
+        </div>
+      </div>
+      <div class="quick-cards">
+        <button class="quick-card" data-go="assessment"><span>🧠</span><b>我想了解認知狀態</b><small>認識篩檢工具與評估流程</small><em>前往評估 →</em></button>
+        <button class="quick-card" data-go="rehab"><span>🌻</span><b>我想安排復能活動</b><small>從認知刺激到生活練習</small><em>探索活動 →</em></button>
+        <button class="quick-card" data-go="assistant"><span>💬</span><b>我有照顧問題</b><small>詢問 AI 衛教助手</small><em>開始對話 →</em></button>
+      </div>
+    </section>
+
+    <section class="view content-view" id="view-about">
+      <div class="page-heading"><span class="eyebrow">STATION 01 · KNOW DEMENTIA</span><h1>認識失智症</h1><p>失智症不是正常老化，而是一組影響記憶、思考、行為及日常生活能力的症候群。</p></div>
+      <div class="info-grid">
+        <article class="info-card accent-mint"><span class="big-emoji">🧩</span><h3>什麼是失智症？</h3><p>失智症可能影響記憶、語言、判斷、定向感及執行功能。症狀、進程與照護需求因人而異。</p></article>
+        <article class="info-card accent-peach"><span class="big-emoji">🔎</span><h3>常見警訊</h3><ul><li>近期記憶明顯退步</li><li>熟悉事務處理變困難</li><li>時間、地點或人物混淆</li><li>語言表達或判斷改變</li><li>情緒、人格或社交行為改變</li></ul></article>
+        <article class="info-card accent-blue"><span class="big-emoji">🩺</span><h3>何時尋求協助？</h3><p>若認知變化持續發生並影響生活，建議由家人陪同至神經內科、精神科或記憶門診評估。突然出現混亂則應儘速就醫。</p></article>
+      </div>
+      <div class="notice"><b>重要提醒</b><p>網站提供的是衛教與自我了解工具，不能取代醫師診斷。篩檢結果異常不等於確診失智症。</p></div>
+      <button class="btn btn-primary" data-go="assessment">了解認知評估流程 →</button>
+    </section>
+
+    <section class="view content-view" id="view-assessment">
+      <div class="page-heading"><span class="eyebrow">STATION 02 · COGNITIVE CHECK</span><h1>認知評估中心</h1><p>選擇合適的初步了解工具。請由熟悉長者日常狀況的家人或照顧者協助填寫。</p></div>
+      <div class="notice"><b>使用前請留意</b><p>此頁為教學示範，不是正式授權量表，也不提供診斷。正式施測請使用合法授權版本，並由受訓人員依標準程序執行。</p></div>
+      <div class="tool-tabs" id="assessmentTabs">
+        <button class="tool-tab active" data-tool="ad8">AD8 觀察題</button><button class="tool-tab" data-tool="daily">日常功能觀察</button><button class="tool-tab" data-tool="mini">認知小練習</button>
+      </div>
+      <div class="assessment-panel" id="assessmentPanel"></div>
+      <div class="result-panel hidden" id="assessmentResult" aria-live="polite"></div>
+    </section>
+
+    <section class="view content-view" id="view-rehab">
+      <div class="page-heading"><span class="eyebrow">STATION 03 · REABLEMENT GARDEN</span><h1>復能活動花園</h1><p>以長者重視的生活目標為核心，從能力出發，練習日常生活中真正用得到的技能。</p></div>
+      <div class="rehab-filters"><button class="filter active" data-filter="all">全部活動</button><button class="filter" data-filter="cognitive">認知刺激</button><button class="filter" data-filter="daily">生活復能</button><button class="filter" data-filter="movement">身體活動</button></div>
+      <div class="activity-grid" id="activityGrid">
+        <article class="activity-card" data-category="cognitive"><div class="activity-art art-yellow">🧠</div><div class="activity-body"><span class="tag">認知刺激</span><h3>生活回憶聊一聊</h3><p>運用老照片、熟悉歌曲或生活物件，引導長者分享經驗。</p><div class="activity-meta">約 15–20 分鐘 · 口語互動</div><button class="text-btn" data-activity="memory">開始活動 →</button></div></article>
+        <article class="activity-card" data-category="cognitive"><div class="activity-art art-purple">🧺</div><div class="activity-body"><span class="tag">認知刺激</span><h3>物品分類挑戰</h3><p>將日常物品依用途、顏色或類別進行分類。</p><div class="activity-meta">約 10–15 分鐘 · 注意力</div><button class="text-btn" data-activity="sorting">開始活動 →</button></div></article>
+        <article class="activity-card" data-category="daily"><div class="activity-art art-green">☕</div><div class="activity-body"><span class="tag">生活復能</span><h3>泡一杯熟悉的茶</h3><p>拆解備物、倒水、沖泡及收拾步驟，依能力調整提示。</p><div class="activity-meta">約 10–20 分鐘 · 生活任務</div><button class="text-btn" data-activity="tea">開始活動 →</button></div></article>
+        <article class="activity-card" data-category="daily"><div class="activity-art art-blue">💊</div><div class="activity-body"><span class="tag">生活復能</span><h3>藥盒與日常提醒</h3><p>在專業人員或家屬協助下練習辨識藥盒及建立提醒流程。</p><div class="activity-meta">約 5–10 分鐘 · 執行功能</div><button class="text-btn" data-activity="medicine">開始活動 →</button></div></article>
+        <article class="activity-card" data-category="movement"><div class="activity-art art-pink">🤲</div><div class="activity-body"><span class="tag">身體活動</span><h3>手指暖身操</h3><p>以舒適、不疼痛的手部動作進行活動與協調練習。</p><div class="activity-meta">約 5–8 分鐘 · 手眼協調</div><button class="text-btn" data-activity="hands">開始活動 →</button></div></article>
+        <article class="activity-card" data-category="cognitive"><div class="activity-art art-orange">🔔</div><div class="activity-body"><span class="tag">認知刺激</span><h3>聲音猜猜看</h3><p>聆聽生活聲音，辨識來源並分享相關經驗。</p><div class="activity-meta">約 10 分鐘 · 聽覺注意</div><button class="text-btn" data-activity="sound">開始活動 →</button></div></article>
+      </div>
+      <div class="notice"><b>復能原則</b><p>活動應依個人能力、興趣、疲勞程度與安全條件調整。避免以測驗方式責備或催促長者；必要時請治療師或醫療人員評估。</p></div>
+    </section>
+
+    <section class="view content-view" id="view-care">
+      <div class="page-heading"><span class="eyebrow">STATION 04 · CARE SUPPORT</span><h1>照顧者支持站</h1><p>照顧失智者需要團隊合作，也別忘了照顧自己的身心狀態。</p></div>
+      <div class="info-grid">
+        <article class="info-card accent-mint"><span class="big-emoji">🗣️</span><h3>溝通技巧</h3><ul><li>使用簡短、明確的句子</li><li>一次給一個指令</li><li>給予足夠反應時間</li><li>避免爭辯，先回應情緒</li></ul></article>
+        <article class="info-card accent-peach"><span class="big-emoji">🏠</span><h3>居家安全</h3><ul><li>保持走道明亮與暢通</li><li>收妥藥物及危險物品</li><li>浴室加裝止滑與扶手</li><li>建立外出聯絡資訊</li></ul></article>
+        <article class="info-card accent-blue"><span class="big-emoji">💚</span><h3>照顧者也需要支持</h3><p>適時安排喘息、與家人分工，並向長照服務、失智共同照護中心或社區資源詢問可用協助。</p></article>
+      </div>
+      <div class="notice"><b>台灣長照資源</b><p>可撥打 1966 長照服務專線，了解長照服務與照顧支持資源。若有緊急醫療需求請撥打 119。</p></div>
+    </section>
+
+    <section class="view content-view" id="view-assistant">
+      <div class="page-heading"><span class="eyebrow">STATION 05 · AI HEALTH EDUCATION</span><h1>AI 衛教小幫手</h1><p>用日常語言詢問失智症、照顧技巧及復能活動。AI 回覆僅供衛教參考。</p></div>
+      <div class="chat-layout">
+        <div class="chat-intro"><div class="bot-avatar">✨</div><h3>你好，我是記憶小島衛教助手</h3><p>我可以協助你理解失智症、準備照顧問題，或想想適合的日常活動。</p><div class="suggestions"><button data-prompt="家人最近常常忘記剛說過的話，我可以怎麼做？">家人常忘記事情怎麼辦？</button><button data-prompt="有哪些適合失智長者在家做的認知活動？">推薦居家認知活動</button><button data-prompt="和失智長者溝通時有哪些技巧？">如何改善溝通？</button></div></div>
+        <div class="chat-box"><div class="chat-messages" id="chatMessages"><div class="message bot"><b>衛教助手</b><p>你好！你可以描述目前遇到的照顧情境，我會提供一般性的衛教資訊與可行方向。</p></div></div><form id="chatForm" class="chat-form"><input id="chatInput" placeholder="輸入你的問題…" autocomplete="off" aria-label="輸入問題"><button class="btn btn-primary" type="submit">送出</button></form><div class="chat-foot">請勿輸入姓名、身分證字號、病歷號等可識別個人資料。AI 不提供診斷或用藥指示。</div></div>
+      </div>
+      <div class="api-status" id="apiStatus">目前為示範模式。設定後端 API 後即可啟用 AI 對話。</div>
+    </section>
+  </main>
+
+  <footer><div class="footer-brand">🌿 記憶小島</div><p>陪伴理解 · 支持生活 · 活出能力</p><small>本平台為衛教與教學示範工具，不取代醫療診斷、正式量表施測或專業復能評估。</small></footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="modal-close" id="modalClose" aria-label="關閉">×</button><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>

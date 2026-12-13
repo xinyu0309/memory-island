@@ -1,0 +1,12 @@
+{
+  "name": "memory-island-dementia-rehab",
+  "version": "1.0.0",
+  "private": true,
+  "description": "記憶小島－失智評估與復能互動平台",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
